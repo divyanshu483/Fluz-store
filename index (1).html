@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluz Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --bg2: #0e1018;
+    --card: #12151f;
+    --card-border: #1e2235;
+    --accent: #5865f2;
+    --accent2: #7289da;
+    --neon: #00d4ff;
+    --neon2: #7c3aed;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(88,101,242,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(124,58,237,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(0,212,255,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(88,101,242,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88,101,242,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 70px;
+    background: rgba(10,11,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(88,101,242,0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+
+  .nav-logo .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--accent), var(--neon2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 20px rgba(88,101,242,0.4);
+  }
+
+  .nav-logo span { color: var(--neon); }
+
+  .nav-dc {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(88,101,242,0.15);
+    border: 1px solid rgba(88,101,242,0.3);
+    color: var(--accent2);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-dc:hover {
+    background: rgba(88,101,242,0.25);
+    box-shadow: 0 0 20px rgba(88,101,242,0.2);
+  }
+
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 160px 24px 80px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(88,101,242,0.1);
+    border: 1px solid rgba(88,101,242,0.25);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 13px; color: var(--accent2);
+    letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--neon);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--neon);
+    animation: blink 1.5s ease infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(48px, 8vw, 90px);
+    font-weight: 700; line-height: 1; letter-spacing: 4px; color: #fff;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .glow {
+    background: linear-gradient(90deg, var(--neon), var(--accent), var(--neon2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 18px; color: var(--muted);
+    max-width: 500px; margin: 0 auto 48px;
+    line-height: 1.7; font-weight: 300;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .section-label {
+    position: relative; z-index: 1;
+    text-align: center; margin-bottom: 48px;
+  }
+
+  .section-label h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 36px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: #fff;
+  }
+
+  .section-label p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+
+  .products {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--ac, var(--accent));
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px var(--glow, rgba(88,101,242,0.15));
+  }
+
+  .card::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--ac, var(--accent)), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .card:nth-child(1){animation-delay:.1s}
+  .card:nth-child(2){animation-delay:.2s}
+  .card:nth-child(3){animation-delay:.3s}
+  .card:nth-child(4){animation-delay:.4s}
+
+  .card-badge {
+    position: absolute; top:16px; right:16px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--neon);
+  }
+
+  .card-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px; font-weight: 700; letter-spacing: 1px;
+    margin-bottom: 8px; color: #fff;
+  }
+
+  .card .desc {
+    color: var(--muted); font-size: 14px;
+    line-height: 1.6; margin-bottom: 20px; font-weight: 300;
+  }
+
+  .features { list-style: none; margin-bottom: 28px; }
+
+  .features li {
+    font-size: 13px; color: #9ca3af;
+    padding: 5px 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .features li::before {
+    content: '✓';
+    color: var(--ac, var(--accent));
+    font-weight: 700; font-size: 12px;
+  }
+
+  .price-row {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 20px;
+  }
+
+  .price {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px; font-weight: 700; color: #fff; line-height: 1;
+  }
+
+  .price sub {
+    font-size: 14px; color: var(--muted);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300; vertical-align: baseline;
+  }
+
+  .per { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+  .buy-btn {
+    width: 100%; padding: 14px;
+    border: none; border-radius: 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--ac, var(--accent)), var(--ac2, var(--neon2)));
+    color: #fff; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+
+  .buy-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .buy-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px var(--glow, rgba(88,101,242,0.4));
+  }
+
+  .buy-btn:hover::before { opacity: 1; }
+  .buy-btn:active { transform: scale(0.98); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px 36px;
+    max-width: 420px; width: 100%;
+    text-align: center; position: relative;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  }
+
+  .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+  .modal-close {
+    position: absolute; top:16px; right:20px;
+    background: none; border: none;
+    color: var(--muted); font-size: 24px;
+    cursor: pointer; line-height: 1; transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: #fff; }
+
+  .modal-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px; font-weight: 700;
+    letter-spacing: 2px; color: #fff;
+    margin-bottom: 6px; text-transform: uppercase;
+  }
+
+  .modal-product { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+  .qr-frame {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    display: inline-flex;
+    margin-bottom: 24px;
+    box-shadow: 0 0 40px rgba(88,101,242,0.25);
+  }
+
+  .qr-frame svg { width: 180px; height: 180px; display: block; }
+
+  .modal-divider { height:1px; background: var(--card-border); margin: 0 0 20px; }
+
+  .modal-instruction {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.8; font-weight: 300;
+  }
+
+  .modal-instruction strong { color: var(--accent2); font-weight: 700; }
+
+  .dc-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 16px;
+    background: rgba(88,101,242,0.12);
+    border: 1px solid rgba(88,101,242,0.3);
+    color: var(--accent2);
+    padding: 11px 22px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: all 0.3s;
+    letter-spacing: 0.5px; cursor: pointer;
+  }
+
+  .dc-btn:hover {
+    background: rgba(88,101,242,0.22);
+    box-shadow: 0 0 20px rgba(88,101,242,0.2);
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 32px;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted); font-size: 13px;
+  }
+
+  footer span { color: var(--accent2); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .hero h1 { font-size: 44px; }
+    .products { grid-template-columns: 1fr; padding: 0 16px 80px; }
+    .modal { padding: 28px 20px; }
+    .qr-frame svg { width: 160px; height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">⚡</div>
+    FLUZ<span>STORE</span>
+  </div>
+  <a href="#" class="nav-dc">🎮 Join Discord</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🟢 Store Online &nbsp;·&nbsp; Instant Delivery</div>
+  <h1>FLUZ<br><span class="glow">STORE</span></h1>
+  <p>Premium digital accounts & Discord boosts — delivered instantly through our Discord server.</p>
+</section>
+
+<div class="section-label">
+  <h2>Our Products</h2>
+  <p>Tap Buy Now, scan the QR, and open a ticket with your Transaction ID</p>
+</div>
+
+<div class="products">
+
+  <!-- Minecraft -->
+  <div class="card" style="--ac:#4CAF50;--ac2:#2e7d32;--glow:rgba(76,175,80,0.2)">
+    <span class="card-badge">HOT 🔥</span>
+    <div class="card-icon" style="background:rgba(76,175,80,0.13)">⛏️</div>
+    <h3>Minecraft Account</h3>
+    <p class="desc">Full Java Edition account. Works on all servers including Hypixel.</p>
+    <ul class="features">
+      <li>Java Edition Full Access</li>
+      <li>Works on all servers</li>
+      <li>No ban history</li>
+      <li>Instant delivery via Discord</li>
+    </ul>
+    <div class="price-row">
+      <div class="price">₹199 <sub>/acc</sub></div>
+      <div class="per">One-time</div>
+    </div>
+    <button class="buy-btn" onclick="openModal('Minecraft Account','₹199')">Buy Now →</button>
+  </div>
+
+  <!-- Spotify -->
+  <div class="card" style="--ac:#1db954;--ac2:#158a3e;--glow:rgba(29,185,84,0.2)">
+    <div class="card-icon" style="background:rgba(29,185,84,0.13)">🎵</div>
+    <h3>Spotify Premium</h3>
+    <p class="desc">Ad-free music, offline downloads, and unlimited skips worldwide.</p>
+    <ul class="features">
+      <li>Zero ads</li>
+      <li>Offline downloads</li>
+      <li>Unlimited skips</li>
+      <li>1 Month / 3 Month plans</li>
+    </ul>
+    <div class="price-row">
+      <div class="price">₹99 <sub>/mo</sub></div>
+      <div class="per">Monthly</div>
+    </div>
+    <button class="buy-btn" onclick="openModal('Spotify Premium','₹99/month')">Buy Now →</button>
+  </div>
+
+  <!-- YouTube Premium -->
+  <div class="card" style="--ac:#ff1744;--ac2:#b71c1c;--glow:rgba(255,23,68,0.15)">
+    <div class="card-icon" style="background:rgba(255,23,68,0.1)">▶️</div>
+    <h3>YouTube Premium</h3>
+    <p class="desc">No ads, background play, and YouTube Music all included.</p>
+    <ul class="features">
+      <li>Zero ads on all videos</li>
+      <li>Background play</li>
+      <li>YouTube Music included</li>
+      <li>Offline video downloads</li>
+    </ul>
+    <div class="price-row">
+      <div class="price">₹119 <sub>/mo</sub></div>
+      <div class="per">Monthly</div>
+    </div>
+    <button class="buy-btn" onclick="openModal('YouTube Premium','₹119/month')">Buy Now →</button>
+  </div>
+
+  <!-- Discord Boosts -->
+  <div class="card" style="--ac:#ff73fa;--ac2:#9c27b0;--glow:rgba(255,115,250,0.15)">
+    <span class="card-badge">POPULAR</span>
+    <div class="card-icon" style="background:rgba(255,115,250,0.1)">🚀</div>
+    <h3>Discord Boosts</h3>
+    <p class="desc">Boost your server and unlock Level 1, 2, or 3 perks instantly.</p>
+    <ul class="features">
+      <li>Level 1 / 2 / 3 available</li>
+      <li>Better audio quality</li>
+      <li>Custom server banner</li>
+      <li>More emoji & sticker slots</li>
+    </ul>
+    <div class="price-row">
+      <div class="price">₹149 <sub>/boost</sub></div>
+      <div class="per">Per boost</div>
+    </div>
+    <button class="buy-btn" onclick="openModal('Discord Server Boost','₹149/boost')">Buy Now →</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 <span>Fluz Store</span> &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; A Discord-based digital shop
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="overlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Complete Payment</div>
+    <div class="modal-product" id="modal-label">—</div>
+
+    <!-- QR Code SVG -->
+    <div class="qr-frame">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect width="200" height="200" fill="white"/>
+        <!-- Top-left finder pattern -->
+        <rect x="10" y="10" width="56" height="56" fill="black" rx="4"/>
+        <rect x="18" y="18" width="40" height="40" fill="white" rx="2"/>
+        <rect x="26" y="26" width="24" height="24" fill="black" rx="2"/>
+        <!-- Top-right finder pattern -->
+        <rect x="134" y="10" width="56" height="56" fill="black" rx="4"/>
+        <rect x="142" y="18" width="40" height="40" fill="white" rx="2"/>
+        <rect x="150" y="26" width="24" height="24" fill="black" rx="2"/>
+        <!-- Bottom-left finder pattern -->
+        <rect x="10" y="134" width="56" height="56" fill="black" rx="4"/>
+        <rect x="18" y="142" width="40" height="40" fill="white" rx="2"/>
+        <rect x="26" y="150" width="24" height="24" fill="black" rx="2"/>
+        <!-- Data area modules -->
+        <rect x="74" y="10" width="8" height="8" fill="black"/>
+        <rect x="90" y="10" width="8" height="8" fill="black"/>
+        <rect x="106" y="10" width="8" height="8" fill="black"/>
+        <rect x="122" y="10" width="8" height="8" fill="black"/>
+        <rect x="74" y="26" width="8" height="8" fill="black"/>
+        <rect x="106" y="26" width="8" height="8" fill="black"/>
+        <rect x="122" y="26" width="8" height="8" fill="black"/>
+        <rect x="74" y="42" width="8" height="8" fill="black"/>
+        <rect x="90" y="42" width="8" height="8" fill="black"/>
+        <rect x="74" y="58" width="8" height="8" fill="black"/>
+        <rect x="106" y="42" width="8" height="8" fill="black"/>
+        <rect x="10" y="74" width="8" height="8" fill="black"/>
+        <rect x="26" y="74" width="8" height="8" fill="black"/>
+        <rect x="58" y="74" width="8" height="8" fill="black"/>
+        <rect x="74" y="74" width="8" height="8" fill="black"/>
+        <rect x="90" y="74" width="8" height="8" fill="black"/>
+        <rect x="122" y="74" width="8" height="8" fill="black"/>
+        <rect x="150" y="74" width="8" height="8" fill="black"/>
+        <rect x="166" y="74" width="8" height="8" fill="black"/>
+        <rect x="182" y="74" width="8" height="8" fill="black"/>
+        <rect x="10" y="90" width="8" height="8" fill="black"/>
+        <rect x="42" y="90" width="8" height="8" fill="black"/>
+        <rect x="74" y="90" width="8" height="8" fill="black"/>
+        <rect x="106" y="90" width="8" height="8" fill="black"/>
+        <rect x="134" y="90" width="8" height="8" fill="black"/>
+        <rect x="158" y="90" width="8" height="8" fill="black"/>
+        <rect x="26" y="90" width="8" height="8" fill="black"/>
+        <rect x="58" y="90" width="8" height="8" fill="black"/>
+        <rect x="10" y="106" width="8" height="8" fill="black"/>
+        <rect x="42" y="106" width="8" height="8" fill="black"/>
+        <rect x="74" y="106" width="8" height="8" fill="black"/>
+        <rect x="106" y="106" width="8" height="8" fill="black"/>
+        <rect x="138" y="106" width="8" height="8" fill="black"/>
+        <rect x="166" y="106" width="8" height="8" fill="black"/>
+        <rect x="182" y="106" width="8" height="8" fill="black"/>
+        <rect x="10" y="122" width="8" height="8" fill="black"/>
+        <rect x="26" y="122" width="8" height="8" fill="black"/>
+        <rect x="58" y="122" width="8" height="8" fill="black"/>
+        <rect x="90" y="122" width="8" height="8" fill="black"/>
+        <rect x="122" y="122" width="8" height="8" fill="black"/>
+        <rect x="150" y="122" width="8" height="8" fill="black"/>
+        <rect x="182" y="122" width="8" height="8" fill="black"/>
+        <rect x="74" y="138" width="8" height="8" fill="black"/>
+        <rect x="106" y="138" width="8" height="8" fill="black"/>
+        <rect x="138" y="138" width="8" height="8" fill="black"/>
+        <rect x="166" y="138" width="8" height="8" fill="black"/>
+        <rect x="182" y="138" width="8" height="8" fill="black"/>
+        <rect x="74" y="154" width="8" height="8" fill="black"/>
+        <rect x="90" y="154" width="8" height="8" fill="black"/>
+        <rect x="122" y="154" width="8" height="8" fill="black"/>
+        <rect x="150" y="154" width="8" height="8" fill="black"/>
+        <rect x="182" y="154" width="8" height="8" fill="black"/>
+        <rect x="10" y="170" width="8" height="8" fill="black"/>
+        <rect x="42" y="170" width="8" height="8" fill="black"/>
+        <rect x="58" y="170" width="8" height="8" fill="black"/>
+        <rect x="74" y="170" width="8" height="8" fill="black"/>
+        <rect x="106" y="170" width="8" height="8" fill="black"/>
+        <rect x="138" y="170" width="8" height="8" fill="black"/>
+        <rect x="166" y="170" width="8" height="8" fill="black"/>
+        <rect x="182" y="170" width="8" height="8" fill="black"/>
+        <rect x="10" y="186" width="8" height="8" fill="black"/>
+        <rect x="26" y="186" width="8" height="8" fill="black"/>
+        <rect x="58" y="186" width="8" height="8" fill="black"/>
+        <rect x="74" y="186" width="8" height="8" fill="black"/>
+        <rect x="90" y="186" width="8" height="8" fill="black"/>
+        <rect x="122" y="186" width="8" height="8" fill="black"/>
+        <rect x="150" y="186" width="8" height="8" fill="black"/>
+        <rect x="182" y="186" width="8" height="8" fill="black"/>
+        <!-- Center logo mark -->
+        <rect x="82" y="82" width="36" height="36" fill="white" rx="4"/>
+        <text x="100" y="108" text-anchor="middle" font-size="26" font-family="Arial">⚡</text>
+      </svg>
+    </div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-instruction">
+      After scanning and completing the payment,<br>
+      <strong>open a ticket in our Discord server</strong><br>
+      and send your <strong>Transaction ID</strong> to receive your product.
+      <br>
+      <a href="#" class="dc-btn">🎮 &nbsp;Open Discord Ticket</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(product, price) {
+    document.getElementById('modal-label').textContent = product + ' — ' + price;
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function overlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
